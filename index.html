@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roma on the Move | Guida ai Trasporti Pubblici</title>
+    <!-- Favicon con emoji del treno -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚇</text></svg>">
+    <!-- Google Fonts: Poppins per un aspetto moderno e dinamico -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #8b0000; /* Rosso Amaranto ATAC */
+            --primary-dark: #5a0000;
+            --metro-a: #ff6600;       /* Arancione Linea A */
+            --metro-b: #0066cc;       /* Blu Linea B */
+            --metro-c: #009933;       /* Verde Linea C */
+            --bg-color: #eef2f6;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        /* Header e Hero */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 3.5rem 1.5rem 2.5rem;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .lang-switch {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.5rem;
+            background: #ffffff;
+            color: var(--primary-color);
+            border: 2px solid #ffffff;
+            padding: 0.5rem 1.1rem;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        /* Effetto Hover sul bottone lingua */
+        .lang-switch:hover {
+            background: var(--primary-dark);
+            color: #ffffff;
+            transform: scale(1.08);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            opacity: 0.92;
+            max-width: 680px;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* Barra di navigazione interna */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        /* Effetto Hover sui link del menu */
+        nav a:hover {
+            background: white;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Contenitore principale */
+        .container {
+            max-width: 1120px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Sezioni */
+        section {
+            background-color: var(--card-bg);
+            margin-bottom: 2.5rem;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+            border-top: 6px solid var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+
+        /* Contenitore Immagini con effetto Hover zoom */
+        .image-box {
+            margin: 1.8rem 0;
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .image-box img {
+            max-width: 100%;
+            max-height: 460px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .image-box img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+        }
+
+        .image-caption {
+            font-size: 0.9rem;
+            color: #475569;
+            margin-top: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Stile per la fonte sotto ogni foto */
+        .image-source {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 0.3rem;
+            font-style: italic;
+        }
+
+        /* Schede delle Linee Metro */
+        .metro-line-card {
+            border-left: 6px solid #ccc;
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .metro-line-card:hover {
+            background: #ffffff;
+            transform: translateX(8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .line-a-border { border-left-color: var(--metro-a); }
+        .line-b-border { border-left-color: var(--metro-b); }
+        .line-c-border { border-left-color: var(--metro-c); }
+
+        .badge {
+            display: inline-block;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 0.6rem;
+            transition: transform 0.2s ease;
+        }
+
+        .badge:hover {
+            transform: scale(1.05);
+        }
+
+        .badge-a { background-color: var(--metro-a); }
+        .badge-b { background-color: var(--metro-b); }
+        .badge-c { background-color: var(--metro-c); }
+
+        /* Griglia immagini e Nodi di scambio */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid var(--primary-color);
+            padding: 1.8rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        /* Effetto Hover sulle schede */
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(139, 0, 0, 0.12);
+            border-color: var(--primary-color);
+        }
+
+        .card h3 {
+            margin-bottom: 0.7rem;
+            color: var(--primary-color);
+            font-size: 1.25rem;
+        }
+
+        /* Box Statistiche e Orari di punta */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin: 1.8rem 0;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, #fff5f5, #ffe4e6);
+            padding: 1.4rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #fecdd3;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: scale(1.04);
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        /* Tabella Biglietti */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover td {
+            background-color: #fff5f5;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background-color: #0f172a;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+
+        footer a {
+            color: #f87171;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive per smartphone */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .lang-switch { position: static; margin-bottom: 1rem; display: inline-block; }
+            section { padding: 1.5rem; }
+            th, td { padding: 0.7rem; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <button class="lang-switch" id="langBtn" onclick="toggleLanguage()">🌐 Switch to English</button>
+        <h1 data-it="Roma on the Move" data-en="Roma on the Move">Roma on the Move</h1>
+        <p data-it="La guida pratica e completa ai trasporti pubblici di Roma per chi visita la Città Eterna" 
+           data-en="The practical and complete guide to Rome's public transport for visitors to the Eternal City">
+           La guida pratica e completa ai trasporti pubblici di Roma per chi visita la Città Eterna
+        </p>
+        <nav>
+            <a href="#metro" data-it="🚇 Le Linee della Metro" data-en="🚇 Metro Lines">🚇 Le Linee della Metro</a>
+            <a href="#nodi" data-it="🔄 I Nodi di Scambio" data-en="🔄 Interchange Hubs">🔄 I Nodi di Scambio</a>
+            <a href="#consigli" data-it="💡 Consigli per Viaggiare a Roma" data-en="💡 Tips for Traveling in Rome">💡 Consigli per Viaggiare a Roma</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- SEZIONE 1: LE LINEE DELLA METRO -->
+        <section id="metro">
+            <h2 data-it="🚇 Le Linee della Metro" data-en="🚇 Metro Lines">🚇 Le Linee della Metro</h2>
+            <p data-it="La rete metropolitana di Roma è composta da 3 linee principali (A, B/B1 e C) ed è il mezzo più veloce per evitare il traffico cittadino. Le corse sono attive tutti i giorni dalle 05:30 alle 23:30, mentre il venerdì e il sabato il servizio è prolungato fino alle 01:30 di notte."
+               data-en="Rome's underground network consists of 3 main lines (A, B/B1, and C) and is the fastest way to avoid city traffic. Trains run daily from 05:30 AM to 11:30 PM, while on Fridays and Saturdays service is extended until 01:30 AM.">
+               La rete metropolitana di Roma è composta da 3 linee principali (A, B/B1 e C) ed è il mezzo più veloce per evitare il traffico cittadino. Le corse sono attive tutti i giorni dalle <strong>05:30 alle 23:30</strong>, mentre il venerdì e il sabato il servizio è prolungato fino alle <strong>01:30 di notte</strong>.
+            </p>
+
+            <!-- Mappa reale della rete -->
+            <div class="image-box">
+                <img src="img/mappa-ferrovie-e-metro-di-roma.jpg" alt="Mappa completa della metropolitana e ferrovie urbane di Roma">
+                <div class="image-caption" data-it="Mappa completa delle linee metropolitane (A, B, B1, C) e delle ferrovie urbane di Roma."
+                     data-en="Complete map of Rome's metro lines (A, B, B1, C) and urban railways.">
+                     Mappa completa delle linee metropolitane (A, B, B1, C) e delle ferrovie urbane di Roma.
+                </div>
+                <div class="image-source" data-it="Fonte immagine: ATAC Roma"
+                     data-en="Image source: ATAC Roma">
+                     Fonte immagine: ATAC Roma
+                </div>
+            </div>
+
+            <!-- Linea A -->
+            <div class="metro-line-card line-a-border">
+                <span class="badge badge-a" data-it="Linea A (Arancione) — Battistini ↔ Anagnina" data-en="Line A (Orange) — Battistini ↔ Anagnina">Linea A (Arancione) — Battistini ↔ Anagnina</span>
+                <p data-it="È la linea più utilizzata dai turisti perché attraversa il cuore storico da nord-ovest a sud-est. Fermate principali: Ottaviano (Musei Vaticani e Basilica di San Pietro), Flaminio (Piazza del Popolo), Spagna (Piazza di Spagna) e Barberini (a pochi passi dalla Fontana di Trevi)."
+                   data-en="This is the most popular line for tourists as it crosses the historic center from northwest to southeast. Key stops: Ottaviano (Vatican Museums & St. Peter's Basilica), Flaminio (Piazza del Popolo), Spagna (Spanish Steps), and Barberini (steps away from the Trevi Fountain).">
+                   È la linea più utilizzata dai turisti perché attraversa il cuore storico da nord-ovest a sud-est. Fermate principali: <strong>Ottaviano</strong> (Musei Vaticani e Basilica di San Pietro), <strong>Flaminio</strong> (Piazza del Popolo), <strong>Spagna</strong> (Piazza di Spagna) e <strong>Barberini</strong> (a pochi passi dalla Fontana di Trevi).
+                </p>
+            </div>
+
+            <!-- Linea B -->
+            <div class="metro-line-card line-b-border">
+                <span class="badge badge-b" data-it="Linea B / B1 (Blu) — Laurentina ↔ Rebibbia / Jonio" data-en="Line B / B1 (Blue) — Laurentina ↔ Rebibbia / Jonio">Linea B / B1 (Blu) — Laurentina ↔ Rebibbia / Jonio</span>
+                <p data-it="Collega il quadrante sud con quello nord-est, dividendosi in due rami dopo Bologna (B verso Rebibbia, B1 verso Jonio). Le tappe imperdibili sono Colosseo (con uscita diretta davanti all'Anfiteatro Flavio e ai Fori Imperiali), Circo Massimo e Piramide."
+                   data-en="Connects the southern quadrant with the northeast, splitting into two branches after Bologna (B to Rebibbia, B1 to Jonio). Must-see stops include Colosseo (exiting right in front of the Colosseum and Imperial Forums), Circo Massimo, and Piramide.">
+                   Collega il quadrante sud con quello nord-est, dividendosi in due rami dopo Bologna (B verso Rebibbia, B1 verso Jonio). Le tappe imperdibili sono <strong>Colosseo</strong> (con uscita diretta davanti all'Anfiteatro Flavio e ai Fori Imperiali), <strong>Circo Massimo</strong> e <strong>Piramide</strong>.
+                </p>
+            </div>
+
+            <!-- Linea C -->
+            <div class="metro-line-card line-c-border">
+                <span class="badge badge-c" data-it="Linea C (Verde) — Colosseo ↔ Monte Compatri/Pantano" data-en="Line C (Green) — Colosseo ↔ Monte Compatri/Pantano">Linea C (Verde) — Colosseo ↔ Monte Compatri/Pantano</span>
+                <p data-it="È la linea più recente e tecnologica, completamente automatizzata (senza conducente a bordo) e dotata di porte di banchina trasparenti. Le sue stazioni centrali, come San Giovanni e i futuri snodi verso Colosseo, sono vere e proprie 'archeo-stazioni' con reperti antichi esposti lungo i corridoi."
+                   data-en="The newest and most technological line, fully automated (driverless) with glass platform screen doors. Its central stations, such as San Giovanni and the upcoming Colosseo hub, are true 'archaeo-stations' displaying ancient artifacts along the concourses.">
+                   È la linea più recente e tecnologica, completamente automatizzata (senza conducente a bordo) e dotata di porte di banchina trasparenti. Le sue stazioni centrali, come <strong>San Giovanni</strong> e i futuri snodi verso <strong>Colosseo</strong>, sono vere e proprie "archeo-stazioni" con reperti antichi esposti lungo i corridoi.
+                </p>
+            </div>
+
+            <!-- Galleria Monumenti e Stazioni -->
+            <div class="grid">
+                <div class="image-box" style="margin:0;">
+                    <img src="img/fontana-di-trevi.jpg" alt="Fontana di Trevi vicina alla fermata Barberini">
+                    <div class="image-caption" data-it="Fontana di Trevi — Raggiungibile dalla fermata Barberini (Linea A)."
+                         data-en="Trevi Fountain — Reachable from Barberini station (Line A).">
+                         Fontana di Trevi — Raggiungibile dalla fermata Barberini (Linea A).
+                    </div>
+                    <div class="image-source" data-it="Fonte immagine: RomaTurismo.info"
+                         data-en="Image source: RomaTurismo.info">
+                         Fonte immagine: RomaTurismo.info
+                    </div>
+                </div>
+                <div class="image-box" style="margin:0;">
+                    <img src="img/uscita-metro-colosseo.jpg" alt="Colosseo raggiungibile con la Linea B e la Linea C">
+                    <div class="image-caption" data-it="Il Colosseo — Uscita diretta dalla stazione Colosseo (Linea C)."
+                         data-en="The Colosseum — Direct exit from Colosseo station (Line C).">
+                         Il Colosseo — Uscita diretta dalla stazione Colosseo (Linea C).
+                    </div>
+                    <div class="image-source" data-it="Fonte immagine: We Build Value"
+                         data-en="Image source: We Build Value">
+                         Fonte immagine: We Build Value
+                    </div>
+                </div>
+            </div>
+
+            <!-- Numeri e Orari di Punta -->
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">07:30 - 09:30</span>
+                    <span data-it="Ora di punta mattutina (massimo affollamento)" data-en="Morning rush hour (peak crowding)">Ora di punta mattutina (massimo affollamento)</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">17:00 - 19:30</span>
+                    <span data-it="Ora di punta serale nei giorni feriali" data-en="Evening rush hour on weekdays">Ora di punta serale nei giorni feriali</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">~1,1 Milioni</span>
+                    <span data-it="Passeggeri medi giornalieri sulla rete ATAC" data-en="Average daily passengers on the ATAC network">Passeggeri medi giornalieri sulla rete ATAC</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE 2: I NODI DI SCAMBIO -->
+        <section id="nodi">
+            <h2 data-it="🔄 I Nodi di Scambio" data-en="🔄 Interchange Hubs">🔄 I Nodi di Scambio</h2>
+            <p data-it="A Roma le linee della metropolitana si incrociano solo in pochi punti strategici. Conoscere questi grandi snodi ti permette di passare facilmente dalla metro ai treni regionali o ai tram:"
+               data-en="In Rome, metro lines intersect only at a few strategic hubs. Knowing these major interchanges allows you to switch effortlessly between the metro, regional trains, and trams:">
+               A Roma le linee della metropolitana si incrociano solo in pochi punti strategici. Conoscere questi grandi snodi ti permette di passare facilmente dalla metro ai treni regionali o ai tram:
+            </p>
+
+            <div class="image-box">
+                <img src="img/stazione-roma-termini.jpg" alt="Stazione di Roma Termini">
+                <div class="image-caption" data-it="Stazione Roma Termini: il principale hub ferroviario e metropolitano della Capitale."
+                     data-en="Roma Termini Station: the main railway and underground hub of the Capital.">
+                     Stazione Roma Termini: il principale hub ferroviario e metropolitano della Capitale.
+                </div>
+                <div class="image-source" data-it="Fonte immagine: Rai Cultura"
+                     data-en="Image source: Rai Cultura">
+                     Fonte immagine: Rai Cultura
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <h3 data-it="1. Stazione Termini (Metro A + B)" data-en="1. Termini Station (Metro A + B)">1. Stazione Termini (Metro A + B)</h3>
+                    <p data-it="È il cuore assoluto dei trasporti romani e l'unico punto di scambio diretto tra Linea A e Linea B. Da qui partono i treni ad alta velocità (Frecciarossa, Italo), il treno diretto Leonardo Express per l'aeroporto di Fiumicino e decine di linee bus."
+                       data-en="The absolute heart of Roman transport and the only direct transfer point between Line A and Line B. High-speed trains, the Leonardo Express airport train to Fiumicino, and dozens of bus lines depart from here.">
+                       È il cuore assoluto dei trasporti romani e l'unico punto di scambio diretto tra <strong>Linea A e Linea B</strong>. Da qui partono i treni ad alta velocità, il treno diretto <em>Leonardo Express</em> per l'aeroporto di Fiumicino e decine di linee bus.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 data-it="2. San Giovanni & Colosseo (Scambi Metro C)" data-en="2. San Giovanni & Colosseo (Metro C Hubs)">2. San Giovanni & Colosseo (Scambi Metro C)</h3>
+                    <p data-it="San Giovanni è il moderno nodo sotterraneo dove la Linea A incontra la Linea C, arricchito da un percorso museale con reperti romani. Più avanti, l'area del Colosseo funge da collegamento chiave tra la Linea B e la nuova tratta centrale della Linea C."
+                       data-en="San Giovanni is the modern underground hub where Line A meets Line C, featuring an archaeological museum path. Further along, the Colosseo hub acts as the key link between Line B and Line C's central extension.">
+                       <strong>San Giovanni</strong> è il moderno nodo sotterraneo dove la Linea A incontra la Linea C, arricchito da un percorso museale. Più avanti, l'area del <strong>Colosseo</strong> funge da collegamento chiave tra la Linea B e la tratta centrale della Linea C.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 data-it="3. Roma Tiburtina (Metro B + Treni)" data-en="3. Roma Tiburtina (Metro B + Trains)">3. Roma Tiburtina (Metro B + Treni)</h3>
+                    <p data-it="È la seconda stazione ferroviaria più grande di Roma. Collegata alla Linea B, è fondamentale per chi viaggia con treni regionali (linea FL1 diretta all'aeroporto di Fiumicino), treni nazionali e pullman a lunga percorrenza."
+                       data-en="Rome's second-largest railway station. Connected to Line B, it is essential for regional trains (including the FL1 line to Fiumicino Airport), national high-speed trains, and long-distance coaches.">
+                       È la seconda stazione ferroviaria più grande di Roma. Collegata alla <strong>Linea B</strong>, è fondamentale per chi viaggia con treni regionali (linea FL1 per Fiumicino Aeroporto), treni nazionali e pullman a lunga percorrenza.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 data-it="4. Piramide / Ostiense / Porta S. Paolo" data-en="4. Piramide / Ostiense / Porta S. Paolo">4. Piramide / Ostiense / Porta S. Paolo</h3>
+                    <p data-it="Tre stazioni collegate tra loro a pochi passi: qui si incontrano la Metro B (Piramide), i treni regionali FL1/FL3/FL5 (Roma Ostiense) e la ferrovia Metromare (Porta San Paolo) che porta direttamente agli scavi di Ostia Antica e al mare."
+                       data-en="Three interconnected stations within walking distance: here you find Metro B (Piramide), regional trains FL1/FL3/FL5 (Roma Ostiense), and the Metromare railway (Porta San Paolo) leading directly to Ostia Antica ruins and the beach.">
+                       Tre stazioni collegate tra loro a pochi passi: qui si incontrano la <strong>Metro B (Piramide)</strong>, i treni regionali (<strong>Roma Ostiense</strong>) e la ferrovia Metromare (<strong>Porta San Paolo</strong>) che porta agli scavi di Ostia Antica e al mare.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 data-it="5. Flaminio (Metro A + Roma-Viterbo)" data-en="5. Flaminio (Metro A + Roma-Viterbo)">5. Flaminio (Metro A + Roma-Viterbo)</h3>
+                    <p data-it="Situata accanto a Piazza del Popolo, collega la Metro A con la ferrovia urbana Roma-Civita Castellana-Viterbo (utile per raggiungere l'Auditorium Parco della Musica e lo Stadio Olimpico tramite tram)."
+                       data-en="Located right next to Piazza del Popolo, it connects Metro A with the Roma-Viterbo urban railway (useful for reaching the Auditorium Parco della Musica and the Olympic Stadium via tram).">
+                       Situata accanto a Piazza del Popolo, collega la <strong>Metro A</strong> con la ferrovia urbana <strong>Roma-Viterbo</strong> e con il tram 2, comodo per raggiungere l'Auditorium e lo Stadio Olimpico.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE 3: CONSIGLI PER VIAGGIARE A ROMA -->
+        <section id="consigli">
+            <h2 data-it="💡 Consigli per Viaggiare a Roma" data-en="💡 Tips for Traveling in Rome">💡 Consigli per Viaggiare a Roma</h2>
+            <p data-it="Prima di salire a bordo di metro, bus o tram, ecco tutto ciò che devi sapere su biglietti, pagamenti contactless e applicazioni utili:"
+               data-en="Before boarding the metro, bus, or tram, here is everything you need to know about tickets, contactless payments, and useful apps:">
+               Prima di salire a bordo di metro, bus o tram, ecco tutto ciò che devi sapere su biglietti, pagamenti contactless e applicazioni utili:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th data-it="Tipo di Biglietto" data-en="Ticket Type">Tipo di Biglietto</th>
+                        <th data-it="Prezzo" data-en="Price">Prezzo</th>
+                        <th data-it="Durata e Utilizzo" data-en="Duration & Usage">Durata e Utilizzo</th>
+                        <th data-it="Quando conviene?" data-en="When is it best?">Quando conviene?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>BIT (Integrato a Tempo)</strong></td>
+                        <td>1,50 €</td>
+                        <td data-it="100 minuti dalla timbratura (1 sola corsa in metro + bus/tram illimitati)." data-en="100 minutes from validation (1 metro ride + unlimited buses/trams).">100 minuti dalla timbratura (1 sola corsa in metro + bus/tram illimitati).</td>
+                        <td data-it="Per singoli spostamenti brevi." data-en="For single short trips.">Per singoli spostamenti brevi.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ROMA 24H</strong></td>
+                        <td>8,50 €</td>
+                        <td data-it="Viaggi illimitati per 24 ore dalla prima validazione su tutta la rete urbana." data-en="Unlimited travel for 24 hours from first validation across the urban network.">Viaggi illimitati per 24 ore dalla prima validazione su tutta la rete urbana.</td>
+                        <td data-it="Se fai più di 5 corse in un giorno." data-en="If you take more than 5 rides in a day.">Se fai più di 5 corse in un giorno.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ROMA 48H / 72H</strong></td>
+                        <td>15,00 € / 22,00 €</td>
+                        <td data-it="Viaggi illimitati per 2 o 3 giorni consecutivi su metro, bus, tram e treni urbani." data-en="Unlimited travel for 2 or 3 consecutive days on metro, buses, trams, and urban trains.">Viaggi illimitati per 2 o 3 giorni consecutivi su metro, bus, tram e treni urbani.</td>
+                        <td data-it="Ideale per un weekend da turista." data-en="Ideal for a tourist weekend.">Ideale per un weekend da turista.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CIS (Settimanale)</strong></td>
+                        <td>29,00 €</td>
+                        <td data-it="Valido per 7 giorni solari consecutivi senza limiti di corse." data-en="Valid for 7 consecutive calendar days with unlimited rides.">Valido per 7 giorni solari consecutivi senza limiti di corse.</td>
+                        <td data-it="Per soggiorni da 4 a 7 giorni." data-en="For stays from 4 to 7 days.">Per soggiorni da 4 a 7 giorni.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="grid">
+                <div class="card">
+                    <h3 data-it="💳 Come si paga: Sistema Tap & Go" data-en="💳 How to Pay: Tap & Go System">💳 Come si paga: Sistema Tap & Go</h3>
+                    <p data-it="Non serve cercare un'edicola o una biglietteria: in tutte le stazioni metro e su tutti i bus/tram puoi avvicinare direttamente la tua carta contactless, lo smartphone o lo smartwatch ai lettori abilitati. Il sistema calcola automaticamente la tariffa più conveniente!"
+                       data-en="No need to look for a newsstand or ticket machine: at all metro stations and on all buses/trams, simply tap your contactless card, smartphone, or smartwatch on the readers. The system automatically calculates the best fare!">
+                       Non serve cercare un'edicola o una biglietteria: in tutte le stazioni metro e su tutti i bus/tram puoi avvicinare direttamente la tua <strong>carta contactless</strong>, lo smartphone o lo smartwatch ai lettori abilitati. Il sistema calcola automaticamente la tariffa più conveniente!
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 data-it="📱 Le App migliori per orientarsi" data-en="📱 Best Apps to Navigate">📱 Le App migliori per orientarsi</h3>
+                    <p data-it="Scarica Moovit o Google Maps per calcolare i percorsi combinati e vedere gli arrivi degli autobus in tempo reale. Per acquistare biglietti digitali direttamente dal telefono, usa TicketAppy, MooneyGo o DropTicket."
+                       data-en="Download Moovit or Google Maps to plan combined routes and check real-time bus arrivals. To buy digital tickets directly from your phone, use TicketAppy, MooneyGo, or DropTicket.">
+                       Scarica <strong>Moovit</strong> o <strong>Google Maps</strong> per calcolare i percorsi combinati e vedere gli arrivi degli autobus in tempo reale. Per acquistare biglietti digitali dal telefono, usa <strong>TicketAppy</strong>, <strong>MooneyGo</strong> o <strong>DropTicket</strong>.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 data-it="🌙 Bus Notturni e Sicurezza" data-en="🌙 Night Buses & Safety">🌙 Bus Notturni e Sicurezza</h3>
+                    <p data-it="Quando la metro chiude (dopo le 23:30), entrano in servizio oltre 20 linee di autobus notturni contrassegnate dalla lettera 'n' (es. nMA, nMB, nMC seguono il percorso delle metro). Nelle stazioni affollate come Termini, tieni sempre lo zaino davanti per evitare borseggiatori."
+                       data-en="When the metro closes (after 11:30 PM), over 20 night bus lines marked with the letter 'n' take over (e.g., nMA, nMB, nMC follow the metro routes). In crowded stations like Termini, always wear your backpack in front to avoid pickpockets.">
+                       Quando la metro chiude (dopo le 23:30), entrano in servizio oltre 20 linee di autobus notturni contrassegnate dalla lettera <strong>"n"</strong> (es. <em>nMA, nMB, nMC</em> seguono il percorso delle metro). Nelle stazioni affollate come Termini, tieni sempre lo zaino davanti per evitare borseggiatori.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p data-it="&copy; 2026 Roma on the Move - Progetto Scolastico"
+           data-en="&copy; 2026 Roma on the Move - School Project">
+           &copy; 2026 Roma on the Move - Progetto Scolastico
+        </p>
+    </footer>
+
+    <!-- Script JavaScript per cambiare lingua al clic sul bottone -->
+    <script>
+        let currentLang = 'it';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'it' ? 'en' : 'it';
+            const btn = document.getElementById('langBtn');
+            btn.textContent = currentLang === 'it' ? '🌐 Switch to English' : '🌐 Passa all\'Italiano';
+
+            // Aggiorna tutti gli elementi che hanno gli attributi data-it e data-en
+            const elements = document.querySelectorAll('[data-it][data-en]');
+            elements.forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+
+            document.documentElement.lang = currentLang;
+        }
+    </script>
+
+</body>
+</html>
